@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Quince Años - Astrid Alessandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul-profundo: #0b1a33;
+      --azul-medio: #1d3a6b;
+      --azul-claro: #8fb3e8;
+      --plata-brillo: #f4f8ff;
+      --texto: #eef3fb;
+      --texto-oscuro: #1d3a6b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--azul-profundo);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--texto);
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 22px;
+      overflow: hidden;
+    }
+
+    .oscura {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(143, 179, 232, 0.25), transparent 45%),
+        linear-gradient(180deg, var(--azul-medio), var(--azul-profundo));
+    }
+
+    .clara {
+      background: linear-gradient(180deg, #f4f8ff, #e6eef9);
+      color: var(--texto-oscuro);
+    }
+
+    .etiqueta {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--azul-claro);
+      margin-bottom: 16px;
+    }
+
+    .clara .etiqueta { color: var(--azul-medio); }
+
+    .titulo-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(56px, 16vw, 92px);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #ffffff 0%, #c8d8ee 40%, #ffffff 60%, #9fb9dc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nombre-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 14vw, 78px);
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff, #c8d8ee 50%, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .separador {
+      width: 160px;
+      height: 1px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--azul-claro), transparent);
+    }
+
+    .texto {
+      font-size: 19px;
+      line-height: 1.5;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .portada-foto {
+      width: min(74vw, 320px);
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 170px 170px 18px 18px;
+      border: 2px solid rgba(217, 226, 238, .6);
+      box-shadow: 0 0 40px rgba(143, 179, 232, .35);
+      margin-bottom: 22px;
+    }
+
+    /* Carrusel del foto book */
+    .carrusel {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .carrusel-pista {
+      display: flex;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 72%;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      opacity: .35;
+      transform: scale(.9);
+      transition: opacity .8s ease, transform .8s ease;
+      border: 1px solid rgba(217, 226, 238, .45);
+    }
+
+    .slide.activo {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .puntos {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .puntos button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(217, 226, 238, .35);
+      cursor: pointer;
+      transition: background .3s ease, transform .3s ease;
+    }
+
+    .puntos button.activo {
+      background: var(--plata-brillo);
+      transform: scale(1.3);
+    }
+
+    .fecha-grande {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--plata-brillo);
+    }
+
+    .hora { font-size: 24px; margin-top: 4px; }
+    .lugar { font-size: 17px; opacity: .9; margin-top: 4px; }
+
+    .cuenta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .cuenta div {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(217,226,238,.35);
+      border-radius: 12px;
+      padding: 10px 2px;
+    }
+
+    .cuenta span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: var(--plata-brillo);
+    }
+
+    .cuenta small {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--azul-claro);
+    }
+
+    .vestimenta {
+      font-size: 22px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      color: var(--azul-medio);
+    }
+
+    .qr-caja {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(29, 58, 107, .25);
+      margin: 12px auto 0;
+      width: min(64vw, 240px);
+    }
+
+    .qr-caja img { width: 100%; height: auto; display: block; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 480px) {
+      .texto { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PORTADA (foto + título + frase) -->
+  <section class="oscura">
+    <img class="portada-foto fade-in" src="assets/portada.jpeg" alt="Astrid Alessandra">
+    <p class="etiqueta fade-in">Mis</p>
+    <h1 class="titulo-script fade-in">Quince Años</h1>
+    <div class="separador"></div>
+    <p class="texto fade-in">Mis sueños se hacen realidad y quiero compartir este momento tan especial con las personas que más amo.</p>
+  </section>
+
+  <!-- 2. NOMBRE + INVITACIÓN + PADRES Y MADRINA -->
+  <section class="oscura">
+    <p class="etiqueta fade-in">Con mucho cariño</p>
+    <h2 class="nombre-script fade-in">Astrid<br>Alessandra</h2>
+    <div class="separador"></div>
+    <p class="texto fade-in">Con la bendición de Dios y el amor de mis padres, tengo el honor de invitarte a celebrar conmigo este día tan especial.</p>
+    <div class="separador"></div>
+    <p class="texto fade-in">
+      <strong>Padres</strong><br>
+      Neicer Carlos Saldaña Segura<br>
+      Silvana Madeleine Saldaña Elías
+    </p>
+    <p class="texto fade-in" style="margin-top:12px;">
+      <strong>Madrina</strong><br>
+      Gianella Madeleine Saldaña Elías
+    </p>
+  </section>
+
+  <!-- 3. FOTO BOOK EN CARRUSEL -->
+  <section class="oscura">
+    <p class="etiqueta fade-in">Mis momentos</p>
+    <div class="carrusel fade-in" id="carrusel">
+      <div class="carrusel-pista" id="pista">
+        <div class="slide"><img src="assets/foto-01.jpeg" alt="Foto 1"></div>
+        <div class="slide"><img src="assets/foto-02.jpeg" alt="Foto 2"></div>
+        <div class="slide"><img src="assets/foto-03.jpeg" alt="Foto 3"></div>
+        <div class="slide"><img src="assets/foto-04.jpeg" alt="Foto 4"></div>
+        <div class="slide"><img src="assets/foto-05.jpeg" alt="Foto 5"></div>
+        <div class="slide"><img src="assets/foto-06.jpeg" alt="Foto 6"></div>
+        <div class="slide"><img src="assets/foto-07.jpeg" alt="Foto 7"></div>
+        <div class="slide"><img src="assets/foto-08.jpeg" alt="Foto 8"></div>
+      </div>
+    </div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <!-- 4. FECHA, LUGAR Y CUENTA REGRESIVA -->
+  <section class="oscura">
+    <p class="etiqueta fade-in">Fecha y lugar</p>
+    <div class="fade-in">
+      <div class="fecha-grande">Sábado 12 de Diciembre</div>
+      <div class="hora">09:00 pm</div>
+      <div class="lugar">Mz Q4 Lt 19 · Ciudad del Pescador</div>
+    </div>
+    <div class="separador"></div>
+    <p class="etiqueta fade-in">Faltan</p>
+    <div class="cuenta fade-in">
+      <div><span id="dias">00</span><small>Días</small></div>
+      <div><span id="horas">00</span><small>Horas</small></div>
+      <div><span id="minutos">00</span><small>Min</small></div>
+      <div><span id="segundos">00</span><small>Seg</small></div>
+    </div>
+  </section>
+
+  <!-- 5. VESTIMENTA, REGALOS Y CIERRE -->
+  <section class="clara">
+    <p class="etiqueta fade-in">Código de vestimenta</p>
+    <p class="vestimenta fade-in">FORMAL</p>
+    <div class="separador"></div>
+    <p class="etiqueta fade-in">Sugerencia de regalos</p>
+    <p class="texto fade-in">Tu compañía es el mejor regalo. Si deseas darme un obsequio, aquí tienes la opción:</p>
+    <div class="qr-caja fade-in">
+      <img src="assets/qr-regalos.png" alt="QR para regalos">
+    </div>
+    <div class="separador"></div>
+    <p class="nombre-script fade-in" style="color: var(--azul-medio); -webkit-text-fill-color: var(--azul-medio);">¡Te espero!</p>
+    <p class="texto fade-in">Muchas gracias por acompañarme.</p>
+  </section>
+
+  <script>
+    // Aparición al hacer scroll
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visible');
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observador.observe(el));
+
+    // ===== Carrusel en bucle con fotos laterales semitransparentes =====
+    const contenedor = document.getElementById('carrusel');
+    const pista = document.getElementById('pista');
+    const contenedorPuntos = document.getElementById('puntos');
+
+    const originales = Array.from(pista.querySelectorAll('.slide'));
+    const totalReales = originales.length;
+
+    // Clonar primera y última para lograr el bucle infinito sin saltos visibles
+    const clonFinal = originales[0].cloneNode(true);
+    const clonInicial = originales[totalReales - 1].cloneNode(true);
+    pista.appendChild(clonFinal);
+    pista.insertBefore(clonInicial, originales[0]);
+
+    const slides = Array.from(pista.querySelectorAll('.slide'));
+    let indice = 1; // empieza en la primera foto real
+    let temporizador = null;
+    let inicioX = 0;
+
+    // Puntos indicadores
+    for (let i = 0; i < totalReales; i++) {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Ir a la foto ' + (i + 1));
+      b.addEventListener('click', () => {
+        indice = i + 1;
+        posicionar(true);
+        reiniciarAutoplay();
+      });
+      contenedorPuntos.appendChild(b);
+    }
+    const botones = contenedorPuntos.querySelectorAll('button');
+
+    function posicionar(conTransicion) {
+      const anchoSlide = slides[0].offsetWidth;
+      const anchoContenedor = contenedor.offsetWidth;
+      const desplazamiento = (anchoContenedor - anchoSlide) / 2 - indice * anchoSlide;
+
+      pista.style.transition = conTransicion ? 'transform .8s ease' : 'none';
+      pista.style.transform = `translate3d(${desplazamiento}px, 0, 0)`;
+
+      slides.forEach((s, i) => s.classList.toggle('activo', i === indice));
+
+      const realActual = (indice - 1 + totalReales) % totalReales;
+      botones.forEach((b, i) => b.classList.toggle('activo', i === realActual));
+    }
+
+    // Al terminar la transición, saltar sin animación si estamos en un clon
+    pista.addEventListener('transitionend', () => {
+      if (indice === slides.length - 1) {
+        indice = 1;
+        posicionar(false);
+      } else if (indice === 0) {
+        indice = totalReales;
+        posicionar(false);
+      }
+    });
+
+    function siguiente() {
+      indice++;
+      posicionar(true);
+    }
+
+    function anterior() {
+      indice--;
+      posicionar(true);
+    }
+
+    function iniciarAutoplay() {
+      temporizador = setInterval(siguiente, 1500);
+    }
+
+    function detenerAutoplay() {
+      clearInterval(temporizador);
+    }
+
+    function reiniciarAutoplay() {
+      detenerAutoplay();
+      iniciarAutoplay();
+    }
+
+    // Deslizar con el dedo
+    contenedor.addEventListener('touchstart', (e) => {
+      inicioX = e.touches[0].clientX;
+      detenerAutoplay();
+    }, { passive: true });
+
+    contenedor.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(dx) > 40) {
+        dx < 0 ? siguiente() : anterior();
+      } else {
+        posicionar(true);
+      }
+      iniciarAutoplay();
+    }, { passive: true });
+
+    // Pausar al pasar el cursor (escritorio)
+    contenedor.addEventListener('mouseenter', detenerAutoplay);
+    contenedor.addEventListener('mouseleave', iniciarAutoplay);
+
+    // Recalcular al cambiar el tamaño de la ventana
+    window.addEventListener('resize', () => posicionar(false));
+
+    // Posición inicial cuando las imágenes ya tienen tamaño
+    window.addEventListener('load', () => {
+      posicionar(false);
+      iniciarAutoplay();
+    });
+    posicionar(false);
+
+    // ===== Cuenta regresiva: 12 de diciembre de 2026, 21:00 hora de Lima (UTC-5) =====
+    const fechaEvento = new Date('2026-12-12T21:00:00-05:00').getTime();
+
+    function actualizarCuenta() {
+      let diferencia = Math.max(0, fechaEvento - Date.now());
+      const dias = Math.floor(diferencia / 86400000);
+      diferencia -= dias * 86400000;
+      const horas = Math.floor(diferencia / 3600000);
+      diferencia -= horas * 3600000;
+      const minutos = Math.floor(diferencia / 60000);
+      diferencia -= minutos * 60000;
+      const segundos = Math.floor(diferencia / 1000);
+
+      document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+      document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+    }
+
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
+  </script>
+</body>
+</html>
