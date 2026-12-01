@@ -91,10 +91,11 @@
     }
 
     .separador {
-      width: 160px;
+      width: 180px;
       height: 1px;
-      margin: 18px auto;
-      background: linear-gradient(90deg, transparent, var(--azul-claro), transparent);
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, #aebbd0 28%, #f4f8ff 50%, #aebbd0 72%, transparent);
+      box-shadow: 0 0 9px rgba(220,230,245,.28);
     }
 
     .texto {
@@ -247,14 +248,23 @@
     }
 
 
-    /* Ambientación de gala: destellos, marco perlado y mariposas de cristal */
+    /* Ambientación de gala: destellos, marcos perlados y detalles plateados */
     section::before {
       content: "";
       position: absolute;
       inset: 13px;
-      border: 3px double rgba(225, 213, 255, .34);
+      border: 3px double rgba(220, 230, 245, .48);
       border-radius: 5px;
-      box-shadow: inset 0 0 0 5px rgba(225,213,255,.035), 0 0 24px rgba(190,195,230,.05);
+      box-shadow: inset 0 0 0 5px rgba(225,235,250,.045), 0 0 26px rgba(190,205,230,.10);
+      background:
+        linear-gradient(#dce6f5,#dce6f5) left 12px top 12px / 34px 1px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) left 12px top 12px / 1px 34px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) right 12px top 12px / 34px 1px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) right 12px top 12px / 1px 34px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) left 12px bottom 12px / 34px 1px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) left 12px bottom 12px / 1px 34px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) right 12px bottom 12px / 34px 1px no-repeat,
+        linear-gradient(#dce6f5,#dce6f5) right 12px bottom 12px / 1px 34px no-repeat;
       pointer-events: none;
       z-index: 0;
     }
@@ -289,18 +299,16 @@
         linear-gradient(145deg, #f8f5ff, #e7eafa 55%, #f8f5ff);
     }
     @keyframes destello { from { opacity: .35; } to { opacity: .9; } }
-    .detalles-vestimenta { display:flex; justify-content:center; gap: clamp(38px, 12vw, 76px); margin:24px 0 12px; }
-    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:10px; min-width:105px; color:#263451; }
-    .detalle-icono svg { width:58px; height:68px; overflow:visible; filter:drop-shadow(0 3px 4px rgba(15,25,48,.18)); }
-    .detalle-icono small { font-family:'Bodoni Moda',serif; font-size:17px; letter-spacing:.5px; color:#24365f; }
-    .icono-meta { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; margin-right:8px; vertical-align:middle; color:#c8d8ee; }
-    .icono-meta svg { width:100%; height:100%; }
+    .detalles-vestimenta { display:flex; justify-content:center; gap:clamp(38px,12vw,76px); margin:26px 0 14px; }
+    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:105px; color:#24365f; }
+    .detalle-icono svg { width:62px; height:72px; overflow:visible; filter:drop-shadow(0 4px 5px rgba(18,29,53,.22)); }
+    .detalle-icono small { font-family:'Bodoni Moda',serif; font-size:18px; letter-spacing:.2px; color:#24365f; }
+    .icono-meta { display:inline-flex; align-items:center; justify-content:center; width:29px; height:29px; margin-right:8px; vertical-align:middle; color:#dce6f5; filter:drop-shadow(0 1px 3px rgba(220,230,245,.28)); }
+    .icono-meta svg { width:100%; height:100%; stroke:currentColor; }
     .datos-evento { display:grid; grid-template-columns:1fr; gap:16px; }
     .dato-evento { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
     .dato-evento strong { font-family:'Great Vibes',cursive; font-size:29px; font-weight:400; }
-    .boton-gala { display:inline-flex; align-items:center; justify-content:center; gap:9px; margin:18px auto 0; padding:11px 22px; border:1px solid rgba(200,216,238,.75); border-radius:30px; color:#f4f8ff; background:linear-gradient(135deg,rgba(200,216,238,.18),rgba(255,255,255,.05)); font-family:'Bodoni Moda',serif; font-size:16px; letter-spacing:.5px; text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.16); }
-    .clara .boton-gala { color:#24365f; border-color:rgba(36,54,95,.4); background:rgba(255,255,255,.55); }
-    .qr-leyenda { margin-top:10px; font-family:'Cormorant Garamond',serif; font-size:16px; opacity:.85; }
+    .qr-leyenda { margin:12px auto 0; max-width:300px; font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.35; letter-spacing:.15px; opacity:.9; }
     .separador { position:relative; }
     .separador::after { content:'✦'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:0 9px; color:#c8d8ee; font-size:13px; text-shadow:0 0 8px rgba(220,225,255,.65); }
     .clara .separador::after { color:#9d8ac4; }
@@ -369,7 +377,6 @@
       <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/></svg></span><span><strong>Hora</strong><br><span class="hora">08:00 pm</span></span></div>
       <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M26 13c0 8-10 16-10 16S6 21 6 13a10 10 0 1 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg></span><span><strong>Lugar</strong><br><span class="lugar">Mz. Q4 lote 19, calle 58,<br>Ciudad del Pescador</span></span></div>
     </div>
-    <a class="boton-gala fade-in" href="https://www.google.com/maps/search/?api=1&query=Mz.%20Q4%20lote%2019%2C%20calle%2058%2C%20Ciudad%20del%20Pescador%2C%20Per%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
     <div class="separador"></div>
     <p class="etiqueta fade-in">Faltan</p>
     <div class="cuenta fade-in">
@@ -393,7 +400,7 @@
     <div class="qr-caja fade-in">
       <img src="assets/qr-regalos.png" alt="QR para regalos">
     </div>
-    <p class="qr-leyenda fade-in">Escanea el código para ver la opción de regalo</p>
+    <p class="qr-leyenda fade-in">Escanea este código QR para conocer la opción de regalo que he preparado.</p>
     <div class="separador"></div>
     <p class="nombre-script fade-in" style="color: var(--azul-medio); -webkit-text-fill-color: var(--azul-medio);">¡Te espero!</p>
     <p class="texto fade-in">Muchas gracias por acompañarme.</p>
@@ -480,7 +487,7 @@
     }
 
     function iniciarAutoplay() {
-      temporizador = setInterval(siguiente, 3000);
+      temporizador = setInterval(siguiente, 2000);
     }
 
     function detenerAutoplay() {
