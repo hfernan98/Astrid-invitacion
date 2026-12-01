@@ -6,7 +6,7 @@
   <title>Mis Quince Años - Astrid Alessandra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --azul-profundo: #0b1a33;
@@ -52,10 +52,10 @@
     }
 
     .etiqueta {
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
       color: var(--azul-claro);
       margin-bottom: 16px;
     }
@@ -63,8 +63,10 @@
     .clara .etiqueta { color: var(--azul-medio); }
 
     .titulo-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(56px, 16vw, 92px);
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(48px, 13vw, 82px);
+      letter-spacing: -1.5px;
       line-height: 1.35;
       padding: .12em .08em .20em;
       display: block;
@@ -75,8 +77,10 @@
     }
 
     .nombre-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(48px, 14vw, 78px);
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 11vw, 70px);
+      letter-spacing: -.8px;
       line-height: 1.35;
       padding: .12em .08em .20em;
       display: block;
@@ -173,9 +177,10 @@
     }
 
     .fecha-grande {
-      font-family: 'Cinzel', serif;
-      font-size: 24px;
-      letter-spacing: 2px;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 500;
+      font-size: 25px;
+      letter-spacing: 1px;
       color: var(--plata-brillo);
     }
 
@@ -214,8 +219,8 @@
 
     .vestimenta {
       font-size: 22px;
-      font-family: 'Cinzel', serif;
-      letter-spacing: 3px;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      letter-spacing: 1.5px;
       color: var(--azul-medio);
     }
 
@@ -247,8 +252,9 @@
       content: "";
       position: absolute;
       inset: 13px;
-      border: 1px solid rgba(225, 213, 255, .24);
-      border-radius: 4px;
+      border: 3px double rgba(225, 213, 255, .34);
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 5px rgba(225,213,255,.035), 0 0 24px rgba(190,195,230,.05);
       pointer-events: none;
       z-index: 0;
     }
@@ -257,7 +263,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: .75;
+      opacity: .62;
       background-image:
         radial-gradient(2px 2px at 8% 18%, rgba(255,255,255,.95) 45%, transparent 70%),
         radial-gradient(1.5px 1.5px at 83% 13%, rgba(255,255,255,.9) 45%, transparent 70%),
@@ -284,8 +290,22 @@
     }
     @keyframes destello { from { opacity: .35; } to { opacity: .9; } }
     .detalles-vestimenta { display:flex; justify-content:center; gap: clamp(38px, 12vw, 76px); margin:24px 0 12px; }
-    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:105px; font-size:52px; }
-    .detalle-icono small { font-family:'Cinzel',serif; font-size:13px; letter-spacing:2px; color:var(--azul-medio); }
+    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:10px; min-width:105px; color:#263451; }
+    .detalle-icono svg { width:58px; height:68px; overflow:visible; filter:drop-shadow(0 3px 4px rgba(15,25,48,.18)); }
+    .detalle-icono small { font-family:'Bodoni Moda',serif; font-size:17px; letter-spacing:.5px; color:#24365f; }
+    .icono-meta { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; margin-right:8px; vertical-align:middle; color:#c8d8ee; }
+    .icono-meta svg { width:100%; height:100%; }
+    .datos-evento { display:grid; grid-template-columns:1fr; gap:16px; }
+    .dato-evento { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .dato-evento strong { font-family:'Great Vibes',cursive; font-size:29px; font-weight:400; }
+    .boton-gala { display:inline-flex; align-items:center; justify-content:center; gap:9px; margin:18px auto 0; padding:11px 22px; border:1px solid rgba(200,216,238,.75); border-radius:30px; color:#f4f8ff; background:linear-gradient(135deg,rgba(200,216,238,.18),rgba(255,255,255,.05)); font-family:'Bodoni Moda',serif; font-size:16px; letter-spacing:.5px; text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.16); }
+    .clara .boton-gala { color:#24365f; border-color:rgba(36,54,95,.4); background:rgba(255,255,255,.55); }
+    .qr-leyenda { margin-top:10px; font-family:'Cormorant Garamond',serif; font-size:16px; opacity:.85; }
+    .separador { position:relative; }
+    .separador::after { content:'✦'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:0 9px; color:#c8d8ee; font-size:13px; text-shadow:0 0 8px rgba(220,225,255,.65); }
+    .clara .separador::after { color:#9d8ac4; }
+    @media (min-width:600px) { .datos-evento { grid-template-columns:1fr 1fr 1.4fr; gap:12px; } .dato-evento + .dato-evento { border-left:1px solid rgba(200,216,238,.3); } }
+    @media (max-width:380px) { section { padding:42px 18px; } .titulo-script { font-size:clamp(43px,12vw,56px); } .nombre-script { font-size:clamp(38px,11vw,50px); } .texto { font-size:18px; } .fecha-grande { font-size:21px; } .detalle-icono svg { width:50px; height:60px; } }
     .clara .separador { background:linear-gradient(90deg,transparent,#9d8ac4,transparent); }
     .clara .nombre-script { color:var(--azul-medio); -webkit-text-fill-color:var(--azul-medio); }
 
@@ -299,7 +319,7 @@
   <!-- 1. PORTADA (foto + título + frase) -->
   <section class="oscura">
     <img class="portada-foto fade-in" src="assets/portada.jpeg" alt="Astrid Alessandra">
-    <p class="etiqueta fade-in">Mis</p>
+    <p class="etiqueta fade-in">Una noche, mil recuerdos, un sueño hecho realidad</p>
     <h1 class="titulo-script fade-in">Quince Años</h1>
     <div class="separador"></div>
     <p class="texto fade-in">Mis sueños se hacen realidad y quiero compartir este momento tan especial con las personas que más amo.</p>
@@ -344,11 +364,12 @@
   <!-- 4. FECHA, LUGAR Y CUENTA REGRESIVA -->
   <section class="oscura">
     <p class="etiqueta fade-in">Fecha y lugar</p>
-    <div class="fade-in">
-      <div class="fecha-grande">Sábado 12 de diciembre</div>
-      <div class="hora">08:00 pm</div>
-      <div class="lugar">Mz. Q4 lote 19, calle 58,<br> Ciudad del Pescador</div>
+    <div class="fade-in datos-evento">
+      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="7" width="22" height="21" rx="2"/><path d="M10 4v6M22 4v6M5 13h22M10 18h4M18 18h4M10 23h4"/></svg></span><span><strong>Fecha</strong><br><span class="fecha-grande">Sábado 12 de diciembre</span></span></div>
+      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/></svg></span><span><strong>Hora</strong><br><span class="hora">08:00 pm</span></span></div>
+      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M26 13c0 8-10 16-10 16S6 21 6 13a10 10 0 1 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg></span><span><strong>Lugar</strong><br><span class="lugar">Mz. Q4 lote 19, calle 58,<br>Ciudad del Pescador</span></span></div>
     </div>
+    <a class="boton-gala fade-in" href="https://www.google.com/maps/search/?api=1&query=Mz.%20Q4%20lote%2019%2C%20calle%2058%2C%20Ciudad%20del%20Pescador%2C%20Per%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
     <div class="separador"></div>
     <p class="etiqueta fade-in">Faltan</p>
     <div class="cuenta fade-in">
@@ -363,7 +384,9 @@
   <section class="clara">
     <p class="etiqueta fade-in">Código de vestimenta</p>
     <div class="detalles-vestimenta fade-in">
-      <div class="detalle-icono"><small>Caballeros</small><span role="img" aria-label="Corbata">👔</span></div>
+      <div class="detalle-icono"><small>Caballeros</small><svg viewBox="0 0 80 92" role="img" aria-label="Corbata"><defs><linearGradient id="plataCorbata" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#aebbd0"/><stop offset="1" stop-color="#eef3fb"/></linearGradient></defs><path d="M27 8 L40 18 L53 8 L49 25 L40 33 L31 25 Z" fill="url(#plataCorbata)" stroke="#52627e" stroke-width="1.5"/><path d="M31 25 L49 25 L57 79 L40 89 L23 79 Z" fill="url(#plataCorbata)" stroke="#52627e" stroke-width="1.5"/><path d="M40 33 L40 84" stroke="#fff" stroke-opacity=".65" stroke-width="2"/></svg></div>
+      <div class="detalle-icono"><small>Damas</small><svg viewBox="0 0 100 92" role="img" aria-label="Zapato de tacón"><defs><linearGradient id="plataTacon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#aebbd0"/><stop offset="1" stop-color="#eef3fb"/></linearGradient></defs><path d="M13 58 C29 57 40 49 49 30 L57 12 C60 6 68 9 66 16 L60 43 C57 54 68 59 82 64 L91 70 L88 77 L17 77 C8 77 7 65 13 58Z" fill="url(#plataTacon)" stroke="#52627e" stroke-width="1.7"/><path d="M84 73 L88 88 L94 88" fill="none" stroke="#52627e" stroke-width="3" stroke-linecap="round"/><path d="M16 77 L89 77" stroke="#fff" stroke-width="2" stroke-opacity=".8"/></svg></div>
+    </div>
       <div class="detalle-icono"><small>Damas</small><span role="img" aria-label="Tacos">👠</span></div>
     </div>
     <div class="separador"></div>
@@ -372,6 +395,7 @@
     <div class="qr-caja fade-in">
       <img src="assets/qr-regalos.png" alt="QR para regalos">
     </div>
+    <p class="qr-leyenda fade-in">Escanea el código para ver la opción de regalo</p>
     <div class="separador"></div>
     <p class="nombre-script fade-in" style="color: var(--azul-medio); -webkit-text-fill-color: var(--azul-medio);">¡Te espero!</p>
     <p class="texto fade-in">Muchas gracias por acompañarme.</p>
@@ -458,7 +482,7 @@
     }
 
     function iniciarAutoplay() {
-      temporizador = setInterval(siguiente, 1500);
+      temporizador = setInterval(siguiente, 3000);
     }
 
     function detenerAutoplay() {
