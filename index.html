@@ -65,7 +65,9 @@
     .titulo-script {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(56px, 16vw, 92px);
-      line-height: 1.05;
+      line-height: 1.35;
+      padding: .12em .08em .20em;
+      display: block;
       background: linear-gradient(135deg, #ffffff 0%, #c8d8ee 40%, #ffffff 60%, #9fb9dc 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -75,7 +77,9 @@
     .nombre-script {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(48px, 14vw, 78px);
-      line-height: 1.1;
+      line-height: 1.35;
+      padding: .12em .08em .20em;
+      display: block;
       background: linear-gradient(135deg, #ffffff, #c8d8ee 50%, #ffffff);
       -webkit-background-clip: text;
       background-clip: text;
@@ -278,43 +282,10 @@
         radial-gradient(ellipse at 90% 85%, rgba(202,185,231,.42), transparent 42%),
         linear-gradient(145deg, #f8f5ff, #e7eafa 55%, #f8f5ff);
     }
-    .mariposa {
-      position: absolute;
-      z-index: 1;
-      width: 58px;
-      height: 42px;
-      pointer-events: none;
-      opacity: .72;
-      filter: drop-shadow(0 0 9px rgba(226,215,255,.8));
-      animation: flotar 7s ease-in-out infinite;
-    }
-    .mariposa::before, .mariposa::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      width: 25px;
-      height: 34px;
-      border: 1px solid rgba(255,255,255,.82);
-      background: linear-gradient(135deg, rgba(255,255,255,.52), rgba(178,196,244,.12) 55%, rgba(229,207,255,.48));
-      backdrop-filter: blur(2px);
-      box-shadow: inset 0 0 10px rgba(255,255,255,.5), 0 0 10px rgba(215,205,255,.24);
-    }
-    .mariposa::before { left: 3px; border-radius: 90% 15% 75% 20%; transform: rotate(24deg); }
-    .mariposa::after { right: 3px; border-radius: 15% 90% 20% 75%; transform: rotate(-24deg); }
-    .mariposa i {
-      position: absolute; z-index: 2; left: 27px; top: 7px;
-      width: 3px; height: 30px; border-radius: 50%;
-      background: linear-gradient(#fff, #c9c8f2, #fff);
-      box-shadow: 0 0 5px #fff;
-    }
-    .mariposa.uno { top: 12%; right: 8%; }
-    .mariposa.dos { bottom: 13%; left: 7%; transform: scale(.72); animation-delay: -3s; }
-    .mariposa.tres { top: 18%; left: 8%; transform: scale(.55); animation-delay: -1.5s; }
     @keyframes destello { from { opacity: .35; } to { opacity: .9; } }
-    @keyframes flotar { 0%,100% { translate: 0 0; rotate: -5deg; } 50% { translate: 7px -13px; rotate: 7deg; } }
-    .detalles-vestimenta { display:flex; justify-content:center; gap:30px; margin:18px 0 8px; }
-    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:32px; }
-    .detalle-icono small { font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--azul-medio); }
+    .detalles-vestimenta { display:flex; justify-content:center; gap: clamp(38px, 12vw, 76px); margin:24px 0 12px; }
+    .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:105px; font-size:52px; }
+    .detalle-icono small { font-family:'Cinzel',serif; font-size:13px; letter-spacing:2px; color:var(--azul-medio); }
     .clara .separador { background:linear-gradient(90deg,transparent,#9d8ac4,transparent); }
     .clara .nombre-script { color:var(--azul-medio); -webkit-text-fill-color:var(--azul-medio); }
 
@@ -327,7 +298,6 @@
 
   <!-- 1. PORTADA (foto + título + frase) -->
   <section class="oscura">
-    <span class="mariposa uno" aria-hidden="true"><i></i></span><span class="mariposa dos" aria-hidden="true"><i></i></span><span class="mariposa tres" aria-hidden="true"><i></i></span>
     <img class="portada-foto fade-in" src="assets/portada.jpeg" alt="Astrid Alessandra">
     <p class="etiqueta fade-in">Mis</p>
     <h1 class="titulo-script fade-in">Quince Años</h1>
@@ -391,10 +361,11 @@
 
   <!-- 5. VESTIMENTA, REGALOS Y CIERRE -->
   <section class="clara">
-    <span class="mariposa uno" aria-hidden="true"><i></i></span><span class="mariposa dos" aria-hidden="true"><i></i></span>
     <p class="etiqueta fade-in">Código de vestimenta</p>
-    <p class="vestimenta fade-in">FORMAL</p>
-    <div class="detalles-vestimenta fade-in"><div class="detalle-icono" aria-label="Tacos"><span>👠</span><small>TACOS</small></div><div class="detalle-icono" aria-label="Corbata"><span>👔</span><small>CORBATA</small></div></div>
+    <div class="detalles-vestimenta fade-in">
+      <div class="detalle-icono"><small>Caballeros</small><span role="img" aria-label="Corbata">👔</span></div>
+      <div class="detalle-icono"><small>Damas</small><span role="img" aria-label="Tacos">👠</span></div>
+    </div>
     <div class="separador"></div>
     <p class="etiqueta fade-in">Sugerencia de regalos</p>
     <p class="texto fade-in">Tu compañía es el mejor regalo. Si deseas darme un obsequio aquí te doy una opción.</p>
