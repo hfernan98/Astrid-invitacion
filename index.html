@@ -6,7 +6,7 @@
   <title>Mis Quince Años - Astrid Alessandra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --azul-profundo: #0b1a33;
@@ -177,46 +177,14 @@
       transform: scale(1.3);
     }
 
-    .fecha-grande {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-weight: 500;
-      font-size: 25px;
-      letter-spacing: 1px;
-      color: var(--plata-brillo);
-    }
+    .fecha-grande { display:inline-block; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:clamp(25px,6.4vw,31px); line-height:1.15; letter-spacing:.2px; color:#fff; }
+    .hora { display:inline-block; font-family:'Cormorant Garamond',Georgia,serif; font-size:27px; font-weight:600; line-height:1.15; margin-top:3px; color:#fff; }
+    .lugar { display:inline-block; font-family:'Cormorant Garamond',Georgia,serif; font-size:21px; font-weight:500; line-height:1.2; opacity:1; margin-top:3px; color:#f2f6ff; }
 
-    .hora { font-size: 24px; margin-top: 4px; }
-    .lugar { font-size: 17px; opacity: .9; margin-top: 4px; }
-
-    .cuenta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
-    .cuenta div {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(217,226,238,.35);
-      border-radius: 12px;
-      padding: 10px 2px;
-    }
-
-    .cuenta span {
-      display: block;
-      font-family: 'Cinzel', serif;
-      font-size: 24px;
-      color: var(--plata-brillo);
-    }
-
-    .cuenta small {
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--azul-claro);
-    }
+    .cuenta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; width:100%; max-width:360px; margin:0 auto; }
+    .cuenta div { background:linear-gradient(155deg,rgba(7,17,39,.88),rgba(29,52,91,.78)); border:1px solid rgba(230,239,255,.78); border-radius:14px; padding:13px 3px 11px; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 18px rgba(0,0,0,.24),0 0 12px rgba(202,220,250,.16); }
+    .cuenta span { display:block; font-family:'Bodoni Moda',Georgia,serif; font-size:clamp(24px,7vw,30px); line-height:1.1; font-weight:600; color:#fff; text-shadow:0 0 12px rgba(224,236,255,.45); }
+    .cuenta small { display:block; margin-top:7px; font-family:'Playfair Display',Georgia,serif; font-size:10px; font-weight:500; letter-spacing:1.1px; text-transform:uppercase; color:#e5efff; }
 
     .vestimenta {
       font-size: 22px;
@@ -293,11 +261,14 @@
         linear-gradient(145deg, #10152f 0%, #24365f 48%, #111a36 100%);
     }
     .clara {
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.95), transparent 42%),
-        radial-gradient(ellipse at 90% 85%, rgba(202,185,231,.42), transparent 42%),
-        linear-gradient(145deg, #f8f5ff, #e7eafa 55%, #f8f5ff);
+      background:radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.72),transparent 44%),radial-gradient(ellipse at 92% 88%,rgba(190,207,231,.38),transparent 45%),linear-gradient(145deg,#edf2fa,#dce5f1 55%,#eaf0f8);
+      color:#1d3154;
     }
+    .clara::before { border-color:rgba(67,88,122,.42); box-shadow:inset 0 0 0 5px rgba(64,85,120,.035),0 0 22px rgba(43,62,96,.08); }
+    .clara::after { opacity:.32; }
+    .clara .etiqueta { color:#30496f; }
+    .clara .separador { background:linear-gradient(90deg,transparent,#8196b5,#dce6f5,#8196b5,transparent); }
+    .clara .separador::after { color:#536b91; text-shadow:0 0 7px rgba(255,255,255,.85); }
     @keyframes destello { from { opacity: .35; } to { opacity: .9; } }
     .detalles-vestimenta { display:flex; justify-content:center; gap:clamp(38px,12vw,76px); margin:26px 0 14px; }
     .detalle-icono { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:105px; color:#24365f; }
@@ -305,15 +276,20 @@
     .detalle-icono small { font-family:'Bodoni Moda',serif; font-size:18px; letter-spacing:.2px; color:#24365f; }
     .icono-meta { display:inline-flex; align-items:center; justify-content:center; width:29px; height:29px; margin-right:8px; vertical-align:middle; color:#dce6f5; filter:drop-shadow(0 1px 3px rgba(220,230,245,.28)); }
     .icono-meta svg { width:100%; height:100%; stroke:currentColor; }
-    .datos-evento { display:grid; grid-template-columns:1fr; gap:16px; }
-    .dato-evento { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
-    .dato-evento strong { font-family:'Great Vibes',cursive; font-size:29px; font-weight:400; }
+    .fecha-seccion { padding:42px 22px; }
+    .datos-evento { display:grid; grid-template-columns:1fr; gap:20px; width:100%; max-width:440px; margin:4px auto 0; }
+    .dato-evento { display:block; width:100%; text-align:center; }
+    .dato-evento .icono-meta { display:none; }
+    .dato-evento strong { display:block; margin-bottom:3px; font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:500; letter-spacing:.4px; color:#d7e4f8; }
+    .fecha-seccion .separador { margin:19px auto; }
+    .fecha-seccion > .etiqueta { margin-bottom:15px; }
+    .fecha-seccion > .cuenta { margin-top:2px; }
     .qr-leyenda { margin:12px auto 0; max-width:300px; font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.35; letter-spacing:.15px; opacity:.9; }
     .separador { position:relative; }
     .separador::after { content:'✦'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:0 9px; color:#c8d8ee; font-size:13px; text-shadow:0 0 8px rgba(220,225,255,.65); }
     .clara .separador::after { color:#9d8ac4; }
-    @media (min-width:600px) { .datos-evento { grid-template-columns:1fr 1fr 1.4fr; gap:12px; } .dato-evento + .dato-evento { border-left:1px solid rgba(200,216,238,.3); } }
-    @media (max-width:380px) { section { padding:42px 18px; } .titulo-script { font-size:clamp(43px,12vw,56px); } .nombre-script { font-size:clamp(38px,11vw,50px); } .texto { font-size:18px; } .fecha-grande { font-size:21px; } .detalle-icono svg { width:50px; height:60px; } }
+    @media (min-width:600px) { .datos-evento { grid-template-columns:1fr 1fr 1.4fr; gap:12px; } .dato-evento + .dato-evento { border-left:1px solid rgba(200,216,238,.3); } .dato-evento { padding:0 8px; } }
+    @media (max-width:380px) { section { padding:38px 18px; } .fecha-seccion { padding:34px 18px; } .titulo-script { font-size:clamp(43px,12vw,56px); } .nombre-script { font-size:clamp(38px,11vw,50px); } .texto { font-size:18px; } .fecha-grande { font-size:clamp(23px,6.2vw,26px); } .cuenta { gap:6px; } .cuenta div { padding:11px 2px 9px; } .cuenta span { font-size:24px; } .cuenta small { font-size:9px; letter-spacing:.7px; } .detalle-icono svg { width:50px; height:60px; } }
     .clara .separador { background:linear-gradient(90deg,transparent,#9d8ac4,transparent); }
     .clara .nombre-script { color:var(--azul-medio); -webkit-text-fill-color:var(--azul-medio); }
 
@@ -370,12 +346,12 @@
   </section>
 
   <!-- 4. FECHA, LUGAR Y CUENTA REGRESIVA -->
-  <section class="oscura">
+  <section class="oscura fecha-seccion">
     <p class="etiqueta fade-in">Fecha y lugar</p>
     <div class="fade-in datos-evento">
-      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="7" width="22" height="21" rx="2"/><path d="M10 4v6M22 4v6M5 13h22M10 18h4M18 18h4M10 23h4"/></svg></span><span><strong>Fecha</strong><br><span class="fecha-grande">Sábado 12 de diciembre</span></span></div>
-      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/></svg></span><span><strong>Hora</strong><br><span class="hora">08:00 pm</span></span></div>
-      <div class="dato-evento"><span class="icono-meta"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M26 13c0 8-10 16-10 16S6 21 6 13a10 10 0 1 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg></span><span><strong>Lugar</strong><br><span class="lugar">Mz. Q4 lote 19, calle 58,<br>Ciudad del Pescador</span></span></div>
+      <div class="dato-evento"><strong>Fecha</strong><span class="fecha-grande">Sábado 12 de diciembre</span></div>
+      <div class="dato-evento"><strong>Hora</strong><span class="hora">08:00 pm</span></div>
+      <div class="dato-evento"><strong>Lugar</strong><span class="lugar">Mz. Q4 lote 19, calle 58,<br>Ciudad del Pescador</span></div>
     </div>
     <div class="separador"></div>
     <p class="etiqueta fade-in">Faltan</p>
@@ -392,7 +368,7 @@
     <p class="etiqueta fade-in">Código de vestimenta</p>
     <div class="detalles-vestimenta fade-in">
       <div class="detalle-icono"><small>Caballeros</small><svg viewBox="0 0 80 92" role="img" aria-label="Corbata"><defs><linearGradient id="plataCorbata" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#aebbd0"/><stop offset="1" stop-color="#eef3fb"/></linearGradient></defs><path d="M27 8 L40 18 L53 8 L49 25 L40 33 L31 25 Z" fill="url(#plataCorbata)" stroke="#52627e" stroke-width="1.5"/><path d="M31 25 L49 25 L57 79 L40 89 L23 79 Z" fill="url(#plataCorbata)" stroke="#52627e" stroke-width="1.5"/><path d="M40 33 L40 84" stroke="#fff" stroke-opacity=".65" stroke-width="2"/></svg></div>
-      <div class="detalle-icono"><small>Damas</small><svg viewBox="0 0 100 92" role="img" aria-label="Zapato de tacón"><defs><linearGradient id="plataTacon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#aebbd0"/><stop offset="1" stop-color="#eef3fb"/></linearGradient></defs><path d="M13 58 C29 57 40 49 49 30 L57 12 C60 6 68 9 66 16 L60 43 C57 54 68 59 82 64 L91 70 L88 77 L17 77 C8 77 7 65 13 58Z" fill="url(#plataTacon)" stroke="#52627e" stroke-width="1.7"/><path d="M84 73 L88 88 L94 88" fill="none" stroke="#52627e" stroke-width="3" stroke-linecap="round"/><path d="M16 77 L89 77" stroke="#fff" stroke-width="2" stroke-opacity=".8"/></svg></div>
+      <div class="detalle-icono"><small>Damas</small><svg viewBox="0 0 100 110" role="img" aria-label="Vestido de gala"><defs><linearGradient id="plataVestido" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#aebbd0"/><stop offset="1" stop-color="#eef3fb"/></linearGradient></defs><path d="M42 10 Q50 16 58 10 L65 24 L59 35 L76 91 Q50 101 24 91 L41 35 L35 24 Z" fill="url(#plataVestido)" stroke="#52627e" stroke-width="1.7" stroke-linejoin="round"/><path d="M41 35 Q50 41 59 35 M35 24 Q50 31 65 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity=".9"/><path d="M24 91 Q50 97 76 91" fill="none" stroke="#71839f" stroke-width="1.5"/><path d="M50 42 L50 89" stroke="#ffffff" stroke-width="1.5" stroke-opacity=".65"/></svg></div>
     </div>
     <div class="separador"></div>
     <p class="etiqueta fade-in">Sugerencia de regalos</p>
